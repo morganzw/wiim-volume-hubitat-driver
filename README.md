@@ -259,3 +259,26 @@ Use at your own risk.
 ## License
 
 MIT License
+
+---
+
+## Speaker linking driver (this fork)
+
+`wiim-speaker-link.groovy` is a separate driver on the `speaker-link` branch. It does volume and mute, and adds:
+
+- `linkTo`: join another WiiM player's multiroom group, using the leader's IP address
+- `unlink`: leave the group
+- `useLineIn`: switch the player to Line In, for example for a turntable
+- Current states for input, play status, model and group role
+
+`linkTo` and `useLineIn` do nothing while a speaker they affect is playing, unless "Allow changes while music is playing" is turned on.
+
+It also reads status replies that arrive as a stream, which caused the "Lexing failed" error in the original driver on some players.
+
+**Status:** reading status works on a WiiM Pro and Audio Pro A10 MkII WiiM Edition speakers. The link, unlink, input and volume commands have only been tested against simulated speakers so far.
+
+**Install:** in Hubitat, go to Drivers Code > Add driver > Import and use:
+
+```
+https://raw.githubusercontent.com/morganzw/wiim-volume-hubitat-driver/speaker-link/wiim-speaker-link.groovy
+```
